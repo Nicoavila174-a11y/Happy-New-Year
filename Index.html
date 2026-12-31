@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz Año Nuevo 2027 ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Capas de Canvas: 3D (Three.js) y Fuegos Artificiales 2D -->
+  <canvas id="scene3d"></canvas>
+  <canvas id="fireworks"></canvas>
+
+  <!-- Onda de luz expansiva al hacer clic -->
+  <div id="shockwave" class="shockwave"></div>
+
+  <!-- Pantalla inicial (Intro) -->
+  <section id="intro-screen" class="intro-screen">
+    <div class="intro-content">
+      <p class="intro-tag">1 de Enero de 2027</p>
+      <h1 class="intro-title">Tengo algo especial para ti</h1>
+      <p class="intro-subtitle">Sube el volumen, toca el botón y entra a nuestra galaxia.</p>
+      <button id="start-btn" class="start-btn" type="button">
+        <span>Entrar al 2027 ✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- HUD Principal (aparece tras el viaje espacial) -->
+  <header id="hud-header" class="hud-header hud-hidden">
+    <div class="brand-badge">
+      <span class="dot"></span>
+      <span id="header-title">FELIZ AÑO NUEVO 2027</span>
+    </div>
+    <button id="audio-btn" class="icon-btn" type="button" aria-label="Activar o silenciar música">
+      <span id="audio-icon">🔊</span>
+    </button>
+  </header>
+
+  <!-- Frase central flotante -->
+  <div id="center-caption" class="center-caption hud-hidden">
+    <h2 id="hero-phrase">Contigo todo brilla</h2>
+    <p id="hero-sub">Arrastra para girar • Toca el cielo para fuegos artificiales</p>
+  </div>
+
+  <!-- Barra inferior responsiva (Tarjetas interactivas) -->
+  <nav id="hud-dock" class="hud-dock hud-hidden" aria-label="Dedicatorias">
+    <button class="dock-btn" data-card="gracias">
+      <span>💖</span>
+      <small>Gracias</small>
+    </button>
+    <button class="dock-btn" data-card="promesas">
+      <span>🌟</span>
+      <small>Promesas</small>
+    </button>
+    <button class="dock-btn" data-card="deseo">
+      <span>🎆</span>
+      <small>Pedir Deseo</small>
+    </button>
+  </nav>
+
+  <!-- Modal Glassmorphism -->
+  <div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar">&times;</button>
+      <p id="modal-date" class="modal-date">1 de Enero de 2027</p>
+      <h3 id="modal-title" class="modal-title">Título</h3>
+      <p id="modal-body" class="modal-body">Mensaje...</p>
+      <button id="modal-action" class="modal-action" type="button">Lanzar fuegos ✨</button>
+    </div>
+  </div>
+
+  <!-- Three.js desde CDN -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
